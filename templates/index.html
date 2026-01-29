@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Insurance Cost Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Medical Insurance Cost Predictor</h1>
+
+    <form method="POST">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="sex">
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+        </select>
+
+        <input type="number" step="0.1" name="bmi" placeholder="BMI" required>
+
+        <input type="number" name="children" placeholder="Children" required>
+
+        <select name="smoker">
+            <option value="0">Non-Smoker</option>
+            <option value="1">Smoker</option>
+        </select>
+
+        <label>Region</label>
+        <select name="region_nw">
+            <option value="0">Not Northwest</option>
+            <option value="1">Northwest</option>
+        </select>
+
+        <select name="region_se">
+            <option value="0">Not Southeast</option>
+            <option value="1">Southeast</option>
+        </select>
+
+        <select name="region_sw">
+            <option value="0">Not Southwest</option>
+            <option value="1">Southwest</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Estimated Insurance Cost: ₹ {{ prediction | round(2) }}</h2>
+    {% endif %}
+</div>
+
+</body>
+</html>
